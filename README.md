@@ -44,12 +44,31 @@ After installing, the skill is available as a slash command in Claude Code (e.g.
 
 A small build loop for planned work. "Done" means correct, clean, documented, and recorded, not just correct.
 
+### `/rstack`: the one command to remember
+
+Say what you want in plain words. `/rstack` reads your request plus the project's plan and git state, picks a route, tells you which in one line, and runs it.
+
 ```
-/rstack <ask>    the front door: picks a route below from your request and the repo state
+/rstack                                  → Next      build the next plan item
+/rstack add CSV export to reports        → Feature   build it, record it in the plan
+/rstack login 500s on empty password     → Fix       reproduce, test, fix
+/rstack clean up the billing follow-up   → Refactor  same behavior, cleaner code
+/rstack review my changes                → Review    swe-audit + security-audit, read only
+/rstack plan the onboarding rewrite      → Plan      break it into plan items
+/rstack land it                          → Land      rebase, re-verify, merge (own projects)
+```
+
+The first run in a project sets it up (Setup route) before doing what you asked. Every route that changes code ends the same way: verified, audited, docs and learnings updated, plan ticked, committed on its own branch, then it stops. It never pushes.
+
+### Under the hood
+
+`/rstack` runs these skills for you. Each also works as a command on its own:
+
+```
 /rstack-init     once per project: docs layout + map of plan, docs, verify commands
 /rstack-next     plan item → branch → build → verify → audit/refactor → docs & learnings → tick plan → commit
 /rstack-land     (own projects) rebase → re-verify → merge to main
-/rstack-commit   type(component): subject commits, used by the two above
+/rstack-commit   type(component): subject commits, used by next and land
 ```
 
 ### Installing rstack
@@ -60,15 +79,13 @@ Install the whole stack, including `swe-audit`, which `/rstack-next` uses for it
 npx skills add robobooga/skills --skill rstack rstack-init rstack-next rstack-land rstack-commit swe-audit
 ```
 
-The router's Review and Plan routes also use `security-audit` and `deep-dive` when they're installed.
+The Review and Plan routes also use `security-audit` and `deep-dive` when they're installed.
 
 Or install a single piece, e.g. just the commit skill:
 
 ```bash
 npx skills add robobooga/skills --skill rstack-commit
 ```
-
-Then run `/rstack <what you want>` in a project, e.g. `/rstack fix the login 500` or just `/rstack` to build the next plan item. It runs `/rstack-init` first if the project has no map.
 
 ## License
 
