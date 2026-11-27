@@ -1,6 +1,6 @@
 ---
 name: swe-audit
-description: Audit code for SWE best practices — DRY, SOLID, KISS/YAGNI, naming, magic numbers, function complexity, error handling, separation of concerns, Law of Demeter, comments, testing, logging, code smells, and state/mutability. Call /swe-audit for a targeted review of recently changed files; /swe-audit <path> to review a specific file or directory; /swe-audit full to sweep the entire codebase.
+description: Audit code for SWE best practices — DRY, SOLID, KISS/YAGNI, naming, magic numbers, function complexity, error handling, separation of concerns, Law of Demeter, comments, testing, logging, code smells, and state/mutability. Call /swe-audit for a targeted review of recently changed files; /swe-audit diff [base] to review everything the current branch changed relative to base (defaults to the repo's default branch); /swe-audit <path> to review a specific file or directory; /swe-audit full to sweep the entire codebase.
 ---
 
 # Code Audit
@@ -18,6 +18,7 @@ Determine which mode to use from how the skill was invoked:
 | Invocation | Mode | Execution Strategy |
 |---|---|---|
 | `/swe-audit` (no args) | **Targeted** | Run `git status` to identify recently modified files and audit those. |
+| `/swe-audit diff [base]` | **Diff** | Audit everything the current branch changed relative to `base` (default: the repo's default branch, from `origin/HEAD`, else `main`/`master`): `git diff <base>...HEAD` plus uncommitted changes. Read each changed file in full for context, but report only findings on changed lines or caused by them — including new code that duplicates existing code elsewhere. Use the Targeted output, grouped by file. |
 | `/swe-audit <path>` | **Targeted** | Read and audit that specific file or directory. |
 | `/swe-audit full` | **Full sweep** | Walk the codebase. |
 
