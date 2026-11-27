@@ -34,6 +34,7 @@ After installing, the skill is available as a slash command in Claude Code (e.g.
 | [ingest-llm-wiki](productivity/ingest-llm-wiki/) | productivity | Ingest a raw source file (PDF, transcript, article) into a structured personal wiki with concept, principle, and topic pages. |
 | [llm-council](productivity/llm-council/) | productivity | Pressure-test a decision, plan, or project with six independent advisors who answer separately, peer-review each other anonymously, then get synthesized into one verdict by a chairman. |
 | [summarize](productivity/summarize/) | productivity | Summarize the current session into a structured handoff document for resuming later or passing to another LLM. |
+| [rstack](rstack/rstack/) | rstack | Single entry point for the rstack loop — describe the outcome in plain words and it picks the route (set up, next item, feature, fix, refactor, review, plan, land) and runs the rstack skills for it. |
 | [rstack-commit](rstack/rstack-commit/) | rstack | Write commits in Conventional Commits format with the touched component as the scope, `type(component): subject`, split into logical commits with a why-focused body. Used by every rstack commit. |
 | [rstack-init](rstack/rstack-init/) | rstack | Set a project up for the rstack loop — scaffold the standard docs (PLAN, PRD, HOW-IT-WORKS) in your own repos, or map an existing repo's docs, plan, and verify commands into a local-only file. |
 | [rstack-land](rstack/rstack-land/) | rstack | Merge a finished rstack branch into the default branch in your own projects — rebase, re-verify, fast-forward merge, clean up. Never pushes unless asked. |
@@ -44,6 +45,7 @@ After installing, the skill is available as a slash command in Claude Code (e.g.
 A small build loop for planned work. "Done" means correct, clean, documented, and recorded, not just correct.
 
 ```
+/rstack <ask>    the front door: picks a route below from your request and the repo state
 /rstack-init     once per project: docs layout + map of plan, docs, verify commands
 /rstack-next     plan item → branch → build → verify → audit/refactor → docs & learnings → tick plan → commit
 /rstack-land     (own projects) rebase → re-verify → merge to main
@@ -55,8 +57,10 @@ A small build loop for planned work. "Done" means correct, clean, documented, an
 Install the whole stack, including `swe-audit`, which `/rstack-next` uses for its audit step:
 
 ```bash
-npx skills add robobooga/skills --skill rstack-init rstack-next rstack-land rstack-commit swe-audit
+npx skills add robobooga/skills --skill rstack rstack-init rstack-next rstack-land rstack-commit swe-audit
 ```
+
+The router's Review and Plan routes also use `security-audit` and `deep-dive` when they're installed.
 
 Or install a single piece, e.g. just the commit skill:
 
@@ -64,7 +68,7 @@ Or install a single piece, e.g. just the commit skill:
 npx skills add robobooga/skills --skill rstack-commit
 ```
 
-Then run `/rstack-init` in a project, and `/rstack-next` whenever you want the next plan item built.
+Then run `/rstack <what you want>` in a project, e.g. `/rstack fix the login 500` or just `/rstack` to build the next plan item. It runs `/rstack-init` first if the project has no map.
 
 ## License
 
