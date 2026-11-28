@@ -22,7 +22,7 @@ After installing, the skill is available as a slash command in Claude Code (e.g.
 
 | Skill | Category | Description |
 |-------|----------|-------------|
-| [design-craft](design/design-craft/) | design | Build and refine interfaces with real taste — register-aware (brand vs product), anti-AI-slop discipline, design tokens, surfaces/layering, typography, color (OKLCH), motion, UX copy, accessibility, and the validation gates that catch generic output before it ships. |
+| [task-first-ui](design/task-first-ui/) | design | Design, build, and review UI starting from the job the screen does for a real person — then structure, system, surface, behavior, and proof. Grounded in UX principles, WCAG 2.2 AA by success criterion, modern HTML/CSS, and patterns for AI features. Build, review, and polish modes. |
 | [fable-scaffold](engineering/fable-scaffold/) | engineering | Align project goals and build features using Claude Fable best practices — reads project context, picks applicable practices (effort calibration, scope discipline, async delegation, progress grounding, de-prescribing older-model prompts), and optionally writes them to CLAUDE.md. |
 | [opus-scaffold](engineering/opus-scaffold/) | engineering | Structure and drive work to play to Claude Opus's strengths — specify upfront, set effort explicitly, cap subagent fan-out, keep scope and verification lean, handle frontend defaults, and execute with autonomy. Works through a backlog or a single feature. |
 | [orchestrate](engineering/orchestrate/) | engineering | Run a wave of parallel work as an orchestrator — plan features with disjoint file ownership, spawn worker agents in isolated worktrees, review and merge their branches into an integration branch, and deliver one PR for the human to merge. |

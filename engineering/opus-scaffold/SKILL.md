@@ -69,7 +69,7 @@ Only if an item is frontend or visual. Without design direction, Opus falls back
 2. Note which defaults it used (cream or off-white background, italic accent words in headlines, numbered "01/02/03" section labels, monospace labels, pill-shaped buttons are the usual suspects).
 3. Add those to an explicit "do not use" list, or give a concrete spec (palette hexes, typeface, radius, spacing), and rebuild.
 
-When the user wants variety, have it propose 3–4 distinct directions (background, accent, typeface and a one-line rationale), let the user pick one, and build only that. Pair with `/design-craft` for the build itself.
+When the user wants variety, have it propose 3–4 distinct directions (background, accent, typeface and a one-line rationale), let the user pick one, and build only that. Pair with `/task-first-ui` for the build itself.
 
 ## Step 7 — Build
 
@@ -127,7 +127,7 @@ It reads charts, diagrams and screenshots accurately without extra tooling, so r
 Reads `CLAUDE.md` and the git log, finds `TODO.md`, lists the top 3 un-done items, and writes a scoped spec for each. Recommends explicit `medium` effort (`xhigh` for the one gnarly migration). Does items 1–2 directly, since each is a handful of edits, and item 3 after them because it depends on both. Runs the test suite once per item and reports. Pauses only if a migration needs sign-off.
 
 ### `/opus-scaffold redesign the landing page`
-Frontend path. Builds a first pass, spots a cream background, italic headline accents and pill buttons, adds them to a do-not-use list with the user's palette, and rebuilds. Pairs with `/design-craft`.
+Frontend path. Builds a first pass, spots a cream background, italic headline accents and pill buttons, adds them to a do-not-use list with the user's palette, and rebuilds. Pairs with `/task-first-ui`.
 
 ### `/opus-scaffold` (no args)
 Reads context, then asks: "What are you working on?"
